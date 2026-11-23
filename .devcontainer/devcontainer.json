@@ -1,0 +1,126 @@
+{
+  "name": "Pixora - Backend, Frontend and ML",
+  "service": "pixora-server",
+  "runServices": [
+    "pixora-init",
+    "pixora-server",
+    "redis",
+    "database",
+    "pixora-machine-learning"
+  ],
+  "dockerComposeFile": [
+    "../docker/docker-compose.dev.yml",
+    "./server/container-compose-overrides.yml"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "svelte.svelte-vscode",
+        "ms-vscode-remote.remote-containers",
+        "foxundermoon.shell-format",
+        "timonwong.shellcheck",
+        "rvest.vs-code-prettier-eslint",
+        "bluebrown.yamlfmt",
+        "vkrishna04.cspell-sync",
+        "vitest.explorer",
+        "ms-playwright.playwright",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "tasks": {
+          "version": "2.0.0",
+          "tasks": [
+            {
+              "label": "Pixora API Server (Nest)",
+              "type": "shell",
+              "command": "[ -f /pixora-devcontainer/container-start-backend.sh ] && /pixora-devcontainer/container-start-backend.sh || exit 0",
+              "isBackground": true,
+              "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated",
+                "showReuseMessage": true,
+                "clear": false,
+                "group": "Devcontainer tasks",
+                "close": true
+              },
+              "runOptions": {
+                "runOn": "folderOpen"
+              },
+              "problemMatcher": []
+            },
+            {
+              "label": "Pixora Web Server (Vite)",
+              "type": "shell",
+              "command": "[ -f /pixora-devcontainer/container-start-frontend.sh ] && /pixora-devcontainer/container-start-frontend.sh || exit 0",
+              "isBackground": true,
+              "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated",
+                "showReuseMessage": true,
+                "clear": false,
+                "group": "Devcontainer tasks",
+                "close": true
+              },
+              "runOptions": {
+                "runOn": "folderOpen"
+              },
+              "problemMatcher": []
+            },
+            {
+              "label": "Build Pixora CLI",
+              "type": "shell",
+              "command": "pnpm --filter @pixora/cli build:dev"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      // https://github.com/devcontainers/features/issues/1466
+      "moby": false
+    }
+  },
+  "forwardPorts": [3000, 9231, 9230, 2283],
+  "portsAttributes": {
+    "3000": {
+      "label": "Pixora - Frontend HTTP",
+      "description": "The frontend of the Pixora project",
+      "onAutoForward": "openBrowserOnce"
+    },
+    "2283": {
+      "label": "Pixora - API Server - HTTP",
+      "description": "The API server of the Pixora project"
+    },
+    "9231": {
+      "label": "Pixora - API Server - DEBUG",
+      "description": "The API server of the Pixora project"
+    },
+    "9230": {
+      "label": "Pixora - Workers - DEBUG",
+      "description": "The workers of the Pixora project"
+    }
+  },
+  "overrideCommand": true,
+  "workspaceFolder": "/usr/src/app",
+  "remoteUser": "root",
+  "userEnvProbe": "loginInteractiveShell",
+  "remoteEnv": {
+    // The location where your uploaded files are stored
+    "UPLOAD_LOCATION": "${localEnv:UPLOAD_LOCATION:./library}",
+    //  Connection secret for postgres. You should change it to a random password
+    //  Please use only the characters `A-Za-z0-9`, without special characters or spaces
+    "DB_PASSWORD": "${localEnv:DB_PASSWORD:postgres}",
+    //  The database username
+    "DB_USERNAME": "${localEnv:DB_USERNAME:postgres}",
+    //  The database name
+    "DB_DATABASE_NAME": "${localEnv:DB_DATABASE_NAME:pixora}"
+  }
+}
