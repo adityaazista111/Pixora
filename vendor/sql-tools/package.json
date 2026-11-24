@@ -1,0 +1,33 @@
+{
+  "name": "@pixora/sql-tools",
+  "description": "Kysely-based tools and utilities for managing postgres schema (vendored copy, see LICENSE)",
+  "version": "0.7.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pixora-app/static-pages.git",
+    "directory": "packages/sql-tools"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "sql-tools": "./sql-tools.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "graph-data-structure": "^4.5.0",
+    "kysely": "^0.29.0",
+    "kysely-postgres-js": "^5.0.0",
+    "pg-connection-string": "^2.11.0",
+    "postgres": "^3.4.8"
+  },
+  "private": true
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@pixora/justified-layout-wasm",
+  "type": "module",
+  "version": "0.4.5",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pixora-app/justified-layout.git"
+  },
+  "files": [
+    "pkg/justified-layout-wasm.js",
+    "pkg/justified-layout-wasm-module.js",
+    "pkg/justified-layout-wasm.d.ts",
+    "pkg/justified-layout-wasm-module.d.ts"
+  ],
+  "main": "js/index.ts",
+  "private": true,
+  "description": "(vendored copy, see LICENSE)"
+}

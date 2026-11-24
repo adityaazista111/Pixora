@@ -1,0 +1,43 @@
+export const Constants = {
+    Socials: {
+        Futo: 'https://futo.org/',
+        Github: 'https://github.com/pixora-app/pixora',
+        Discord: 'https://discord.pixora.local/',
+        Reddit: 'https://www.reddit.com/r/pixora/',
+        Rss: 'https://pixora.local/blog/feed.xml',
+        Weblate: 'https://hosted.weblate.org/projects/pixora/pixora/',
+        X: 'https://x.com/pixoraapp',
+        YouTube: 'https://www.youtube.com/@pixora-app',
+    },
+    Get: {
+        iOS: 'https://get.pixora.local/ios',
+        Android: 'https://get.pixora.local/android',
+        FDroid: 'https://get.pixora.local/fdroid',
+        GithubRelease: 'https://github.com/pixora-app/pixora/releases/latest',
+        Download: 'https://pixora.local/download',
+    },
+    Sites: {
+        Api: 'https://api.pixora.local/',
+        Buy: 'https://buy.pixora.local/',
+        Data: 'https://data.pixora.local/',
+        Datasets: 'https://datasets.pixora.local/',
+        Demo: 'https://demo.pixora.local/',
+        Docs: 'https://docs.pixora.local/',
+        Get: 'https://get.pixora.local/',
+        My: 'https://my.pixora.local/',
+        Store: 'https://pixora.store/',
+        Awesome: 'https://awesome.pixora.local/',
+        Ui: 'https://ui.pixora.local/',
+    },
+    Pages: {
+        Blog: 'https://pixora.local/blog',
+        CursedKnowledge: 'https://pixora.local/cursed-knowledge',
+        Roadmap: 'https://pixora.local/roadmap',
+        PrivacyPolicy: 'https://pixora.local/privacy-policy',
+        Faq: 'https://docs.pixora.local/FAQ',
+    },
+    Npm: {
+        Sdk: 'https://www.npmjs.com/package/@pixora/sdk',
+        Ui: 'https://www.npmjs.com/package/@pixora/ui',
+    },
+};
