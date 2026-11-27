@@ -1,0 +1,8 @@
+# This site is running an Pixora instance.
+# Pixora-related security problems should be reported to the Pixora security team.
+# Security problems related to this instance should be reported to its administration.
+Policy: https://github.com/pixora-app/pixora?tab=security-ov-file
+Contact: https://github.com/pixora-app/pixora/security/advisories/new
+Contact: mailto:security@pixora.local
+Preferred-Languages: en
+Expires: 2027-05-01T23:59:00.000Z

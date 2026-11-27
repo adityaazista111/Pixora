@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 792" role="img" aria-label="PIXORA"><g transform="translate(176.0 60) scale(0.55556)">
+  <defs>
+    <linearGradient id="pxg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="792" height="792" rx="176" fill="url(#pxg)"/>
+  <path d="M290 580 V212 H420 A118 118 0 0 1 420 448 H290" fill="none" stroke="#FFFFFF"
+        stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="468" y="498" width="96" height="96" rx="22" fill="#FFB020"/>
+</g><g transform="translate(55.4 503.8) scale(0.89152)"><g fill="none" stroke="#1E2246" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(12.0 0)" d="M0 203 V63 H45 A37 37 0 0 1 45 137 H0"/><path transform="translate(140.0 0)" d="M0 63 V203"/><path transform="translate(186.0 0)" d="M0 63 L100 203 M100 63 L0 203"/><path transform="translate(332.0 0)" d="M65 63 A65 70 0 1 1 64.9 63 Z"/><path transform="translate(508.0 0)" d="M0 203 V63 H45 A37 37 0 0 1 45 137 H0 M40 137 L88 203"/><path transform="translate(642.0 0)" d="M0 203 L55 63 L110 203 M22 147 H88"/></g></g></svg>
