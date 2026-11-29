@@ -1,0 +1,96 @@
+name: pixora-e2e
+
+services:
+  pixora-app-base:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: pixora-app-base
+
+  pixora-init:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: pixora-init
+    container_name: pixora-e2e-init
+
+  pixora-server:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: pixora-server
+    container_name: pixora-e2e-server
+    ports: !reset []
+    env_file: !reset []
+    environment:
+      DB_HOSTNAME: database
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_DATABASE_NAME: pixora
+      PIXORA_MACHINE_LEARNING_ENABLED: 'false'
+      PIXORA_TELEMETRY_INCLUDE: all
+      PIXORA_ENV: testing
+      PIXORA_PORT: '2285'
+      PIXORA_IGNORE_MOUNT_CHECK_ERRORS: 'true'
+    volumes:
+      - ./test-assets:/test-assets
+    depends_on:
+      pixora-init:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      database:
+        condition: service_healthy
+
+  pixora-web:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: pixora-web
+    container_name: pixora-e2e-web
+    ports: !override
+      - 2285:3000
+    environment:
+      PIXORA_SERVER_URL: http://pixora-server:2285/
+    depends_on:
+      pixora-init:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: redis
+    container_name: pixora-e2e-redis
+
+  database:
+    extends:
+      file: ../docker/docker-compose.dev.yml
+      service: database
+    container_name: pixora-e2e-postgres
+    command: -c fsync=off -c shared_preload_libraries=vchord.so -c config_file=/var/lib/postgresql/data/postgresql.conf
+    env_file: !reset []
+    ports: !override
+      - 5435:5432
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: pixora
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d pixora']
+      interval: 1s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+volumes:
+  model_cache:
+  prometheus_data:
+  grafana_data:
+  build_cache:
+  server_node_modules:
+  web_node_modules:
+  github_node_modules:
+  cli_node_modules:
+  docs_node_modules:
+  e2e_node_modules:
+  sdk_node_modules:
+  app_node_modules:
+  sveltekit:
+  coverage:
