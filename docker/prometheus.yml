@@ -1,0 +1,12 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: pixora_api
+    static_configs:
+      - targets: ['pixora-server:8081']
+
+  - job_name: pixora_microservices
+    static_configs:
+      - targets: ['pixora-server:8082']
