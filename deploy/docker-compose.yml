@@ -1,0 +1,75 @@
+# PIXORA deployment (v3.4.2 base).
+# Every image here is built or tagged locally, so nothing is pulled from a registry:
+#   pixora-server, pixora-machine-learning  -> build\build.ps1 (from ..\pixora source)
+#   pixora-postgres                         -> tagged locally (see README.md)
+# Settings live in .env.
+
+name: pixora
+
+services:
+  pixora-server:
+    container_name: pixora_server
+    image: pixora-server:${PIXORA_VERSION:-v3.4.2}
+    pull_policy: never
+    volumes:
+      # Media storage location is set by UPLOAD_LOCATION in .env
+      - ${UPLOAD_LOCATION}:/data
+      - /etc/localtime:/etc/localtime:ro
+    env_file:
+      - .env
+    ports:
+      - '2283:2283'
+    depends_on:
+      - redis
+      - database
+    restart: always
+    healthcheck:
+      disable: false
+
+  pixora-machine-learning:
+    container_name: pixora_machine_learning
+    # CUDA build of the ML service (CLIP smart search, faces, OCR) on the NVIDIA GPU
+    image: pixora-machine-learning:${PIXORA_VERSION:-v3.4.2}-cuda
+    pull_policy: never
+    extends:
+      file: hwaccel.ml.yml
+      service: cuda
+    volumes:
+      - model-cache:/cache
+    env_file:
+      - .env
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
+    restart: always
+    healthcheck:
+      disable: false
+
+  redis:
+    container_name: pixora_redis
+    image: docker.io/valkey/valkey:9@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd
+    healthcheck:
+      test: redis-cli ping | grep -q PONG || exit 1
+    restart: always
+
+  database:
+    container_name: pixora_postgres
+    image: pixora-postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    pull_policy: never
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_DB: ${DB_DATABASE_NAME}
+      POSTGRES_INITDB_ARGS: '--data-checksums'
+      # Uncomment the DB_STORAGE_TYPE: 'HDD' var if your database isn't stored on SSDs
+      # DB_STORAGE_TYPE: 'HDD'
+    volumes:
+      # Database storage location is set by DB_DATA_LOCATION in .env
+      - ${DB_DATA_LOCATION}:/var/lib/postgresql/data
+    shm_size: 128mb
+    restart: always
+    healthcheck:
+      disable: false
+
+volumes:
+  model-cache:
+  pixora-pgdata:
