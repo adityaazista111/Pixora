@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PIXORA Architecture",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "viewBox": [1320, 660],
+    "views": [
+      { "id": "request-path", "label": "Request path", "focus": ["users", "web", "api", "postgres", "media"], "note": "Browser to the NestJS API, which reads Postgres and serves files from media storage." },
+      { "id": "ml-jobs", "label": "Background ML jobs", "focus": ["api", "valkey", "workers", "ml", "models", "postgres"], "note": "Uploads queue jobs in Valkey; workers call the ML service and store vectors in Postgres." },
+      { "id": "smart-search", "label": "Smart search", "focus": ["web", "api", "postgres", "ml", "models"], "note": "The server embeds the query text with SigLIP 2 on the ML service, then ranks photos by cosine distance in VectorChord." }
+    ]
+  },
+  "components": [
+    { "id": "users", "type": "external", "label": "Users", "sublabel": "Browser / Mobile", "pos": [40, 290], "size": [140, 64] },
+    { "id": "web", "type": "frontend", "label": "Web App", "sublabel": "SvelteKit · Svelte 5", "pos": [250, 290], "size": [150, 64] },
+    { "id": "api", "type": "backend", "label": "PIXORA Server", "sublabel": "NestJS API :2283", "pos": [470, 290], "size": [150, 64], "tag": "api + workers" },
+    { "id": "valkey", "type": "messagebus", "label": "Valkey 9", "sublabel": "BullMQ jobs :6379", "pos": [690, 290], "size": [140, 64] },
+    { "id": "workers", "type": "backend", "label": "Job Workers", "sublabel": "thumbs · EXIF · ML jobs", "pos": [900, 290], "size": [150, 64] },
+    { "id": "ml", "type": "backend", "label": "ML Service", "sublabel": "FastAPI · ONNX CUDA :3003", "pos": [1090, 450], "size": [160, 64], "tag": "RTX 4070" },
+    { "id": "models", "type": "database", "label": "Model Cache", "sublabel": "SigLIP 2 · buffalo_l · PP-OCRv5", "pos": [1080, 110], "size": [180, 64] },
+    { "id": "postgres", "type": "database", "label": "Postgres 14", "sublabel": "VectorChord vchordrq :5432", "pos": [580, 470], "size": [170, 64] },
+    { "id": "media", "type": "database", "label": "Media Storage", "sublabel": "/data originals + thumbs", "pos": [690, 110], "size": [160, 64] },
+    { "id": "tiles", "type": "external", "label": "Map Tiles", "sublabel": "OpenFreeMap", "pos": [40, 110], "size": [150, 64] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Docker host · pixora-app compose", "wraps": ["web", "api", "valkey", "workers", "ml", "models", "postgres", "media"] }
+  ],
+  "connections": [
+    { "id": "users-to-web", "from": "users", "to": "web", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "web-to-api", "from": "web", "to": "api", "label": "REST + WS", "variant": "emphasis" },
+    { "id": "api-to-valkey", "from": "api", "to": "valkey", "label": "enqueue" },
+    { "id": "valkey-to-workers", "from": "valkey", "to": "workers", "label": "consume" },
+    { "id": "workers-to-ml", "from": "workers", "to": "ml", "label": "/predict" },
+    { "id": "ml-to-models", "from": "ml", "to": "models", "label": "load ONNX", "variant": "dashed" },
+    { "id": "api-to-postgres", "from": "api", "to": "postgres", "label": "SQL + <=>", "fromSide": "bottom", "toSide": "top" },
+    { "id": "workers-to-postgres", "from": "workers", "to": "postgres", "label": "embeddings" },
+    { "id": "workers-to-media", "from": "workers", "to": "media", "label": "thumbnails", "fromSide": "top", "toSide": "right" },
+    { "id": "api-to-media", "from": "api", "to": "media", "label": "files", "fromSide": "top", "toSide": "left" },
+    { "id": "web-to-tiles", "from": "web", "to": "tiles", "label": "map tiles", "variant": "dashed", "fromSide": "top", "toSide": "right" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Serving", "items": ["One server image: NestJS API + SvelteKit web build", "Job workers run BullMQ queues on Valkey"] },
+    { "dot": "violet", "title": "Machine learning", "items": ["SigLIP 2 SO400M smart search", "InsightFace buffalo_l faces · PP-OCRv5_server OCR"] },
+    { "dot": "emerald", "title": "Data", "items": ["Postgres 14 + VectorChord vector index", "Originals and thumbnails on the /data volume"] }
+  ]
+}
