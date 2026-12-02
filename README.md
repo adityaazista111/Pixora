@@ -1,126 +1,141 @@
-<p align="center"> 
-  <br/>
-  <a href="https://opensource.org/license/agpl-v3"><img src="https://img.shields.io/badge/License-AGPL_v3-blue.svg?color=3F51B5&style=for-the-badge&label=License&logoColor=000000&labelColor=ececec" alt="License: AGPLv3"></a>
-  <a href="https://discord.pixora.local">
-    <img src="https://img.shields.io/discord/979116623879368755.svg?label=Discord&logo=Discord&style=for-the-badge&logoColor=000000&labelColor=ececec" alt="Discord"/>
-  </a>
-  <br/>
-  <br/>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/out/pixora-stacked-dark.svg">
+    <img src="branding/out/pixora-stacked-light.svg" width="220" alt="PIXORA">
+  </picture>
 </p>
+
+<h3 align="center">Offline AI photo platform: find any photo by what is in it</h3>
 
 <p align="center">
-<img src="design/pixora-logo-stacked-light.svg" width="300" title="Login With Custom URL">
-</p>
-<h3 align="center">High performance self-hosted photo and video management solution</h3>
-<br/>
-<a href="https://pixora.local">
-<img src="design/pixora-screenshots.png" title="Main Screenshot">
-</a>
-<br/>
-
-<p align="center">
-  <a href="readme_i18n/README_ca_ES.md">Català</a>
-  <a href="readme_i18n/README_es_ES.md">Español</a>
-  <a href="readme_i18n/README_fr_FR.md">Français</a>
-  <a href="readme_i18n/README_it_IT.md">Italiano</a>
-  <a href="readme_i18n/README_ja_JP.md">日本語</a>
-  <a href="readme_i18n/README_ko_KR.md">한국어</a>
-  <a href="readme_i18n/README_de_DE.md">Deutsch</a>
-  <a href="readme_i18n/README_nl_NL.md">Nederlands</a>
-  <a href="readme_i18n/README_tr_TR.md">Türkçe</a>
-  <a href="readme_i18n/README_zh_CN.md">简体中文</a>
-  <a href="readme_i18n/README_zh_TW.md">正體中文</a>
-  <a href="readme_i18n/README_uk_UA.md">Українська</a>
-  <a href="readme_i18n/README_ru_RU.md">Русский</a>
-  <a href="readme_i18n/README_bg_BG.md">Български</a>
-  <a href="readme_i18n/README_pl_PL.md">Polski</a>
-  <a href="readme_i18n/README_pt_BR.md">Português Brasileiro</a>
-  <a href="readme_i18n/README_sv_SE.md">Svenska</a>
-  <a href="readme_i18n/README_ar_JO.md">العربية</a>
-  <a href="readme_i18n/README_vi_VN.md">Tiếng Việt</a>
-  <a href="readme_i18n/README_th_TH.md">ภาษาไทย</a>
-  <a href="readme_i18n/README_ml_IN.md">മലയാളം</a>
+  <img src="https://img.shields.io/badge/version-v3.4.2-4251B0?style=flat-square" alt="version v3.4.2">
+  <img src="https://img.shields.io/badge/license-AGPL--3.0-3F51B5?style=flat-square" alt="AGPL-3.0">
+  <img src="https://img.shields.io/badge/runs-offline-18C249?style=flat-square" alt="runs offline">
+  <img src="https://img.shields.io/badge/GPU-NVIDIA%20CUDA-76B900?style=flat-square" alt="NVIDIA CUDA">
 </p>
 
+PIXORA is a self-hosted photo and video platform with AI search. Type what you are looking for, such as "ships near a harbour" or "a woman playing tennis", and PIXORA finds the matching photos. It also recognises faces, reads text inside images, finds similar photos and duplicates, and shows every geotagged photo on a 3D globe.
 
-> [!WARNING]
-> ⚠️ Always follow [3-2-1](https://www.backblaze.com/blog/the-3-2-1-backup-strategy/) backup plan for your precious photos and videos!
-> 
- 
+Everything runs on your own server, including the AI models. No photo or search query leaves the machine. The only exception is the map tiles; see [Offline use](#offline-use).
 
-> [!NOTE]
-> You can find the main documentation, including installation guides, at https://pixora.local/.
-
-## Links
-
-- [Documentation](https://docs.pixora.local/)
-- [About](https://docs.pixora.local/overview/introduction)
-- [Installation](https://docs.pixora.local/install/requirements)
-- [Roadmap](https://pixora.local/roadmap)
-- [Demo](#demo)
-- [Features](#features)
-- [Translations](https://docs.pixora.local/developer/translations)
-- [Contributing](https://docs.pixora.local/overview/support-the-project)
-
-## Demo
-
-Access the demo [here](https://demo.pixora.local). For the mobile app, you can use `https://demo.pixora.local` for the `Server Endpoint URL`.
-
-### Login credentials
-
-| Email           | Password |
-| --------------- | -------- |
-| demo@pixora.local | demo     |
+PIXORA is built on an open-source self-hosted photo platform (v3.4.2, AGPL-3.0), with its own branding, stronger AI models, search improvements and deployment tooling.
 
 ## Features
 
-| Features                                     | Mobile | Web |
-| :------------------------------------------- | ------ | --- |
-| Upload and view videos and photos            | Yes    | Yes |
-| Auto backup when the app is opened           | Yes    | N/A |
-| Prevent duplication of assets                | Yes    | Yes |
-| Selective album(s) for backup                | Yes    | N/A |
-| Download photos and videos to local device   | Yes    | Yes |
-| Multi-user support                           | Yes    | Yes |
-| Album and Shared albums                      | Yes    | Yes |
-| Scrubbable/draggable scrollbar               | Yes    | Yes |
-| Support raw formats                          | Yes    | Yes |
-| Metadata view (EXIF, map)                    | Yes    | Yes |
-| Search by metadata, objects, faces, and CLIP | Yes    | Yes |
-| Administrative functions (user management)   | No     | Yes |
-| Background backup                            | Yes    | N/A |
-| Virtual scroll                               | Yes    | Yes |
-| OAuth support                                | Yes    | Yes |
-| API Keys                                     | N/A    | Yes |
-| LivePhoto/MotionPhoto backup and playback    | Yes    | Yes |
-| Support 360 degree image display             | No     | Yes |
-| User-defined storage structure               | Yes    | Yes |
-| Public Sharing                               | Yes    | Yes |
-| Archive and Favorites                        | Yes    | Yes |
-| Global Map                                   | Yes    | Yes |
-| Partner Sharing                              | Yes    | Yes |
-| Facial recognition and clustering            | Yes    | Yes |
-| Memories (x years ago)                       | Yes    | Yes |
-| Offline support                              | Yes    | No  |
-| Read-only gallery                            | Yes    | Yes |
-| Stacked Photos                               | Yes    | Yes |
-| Tags                                         | No     | Yes |
-| Folder View                                  | Yes    | Yes |
+| Feature | How it works |
+|---|---|
+| **Smart search** | Describe a scene in plain words, in any language. Uses SigLIP 2 SO400M embeddings and vector search in Postgres. |
+| **Similarity score** | Hover a search result to see its score (green: strong, amber: partial, grey: weak). Unrelated results are hidden by a configurable distance cut-off. |
+| **Face recognition** | Finds faces, groups them into people and lets you name them. |
+| **Text in images (OCR)** | Search for words that appear inside photos, such as signs, documents and logos. |
+| **Similar photos** | "More like this" from any photo. |
+| **Duplicate detection** | Groups true copies, tuned on real data so burst shots are not flagged. |
+| **Map** | Every photo with GPS on an interactive globe, with clusters and a timeline panel. |
+| **Metadata filters** | Camera, lens, date, place, file type, albums, people and tags. |
+| **Library** | Albums, sharing, favourites, archive, locked folder, memories and trash. |
+| **Apps** | Web app and a Flutter mobile app (Android and iOS) with background backup. |
 
-## Translations
+## Architecture
 
-Read more about translations [here](https://docs.pixora.local/developer/translations).
+```mermaid
+flowchart LR
+  U[Users<br/>browser / mobile] -->|HTTPS| W[Web app<br/>SvelteKit]
+  W -->|REST + WebSocket| S[PIXORA Server<br/>NestJS :2283]
+  S -->|enqueue| Q[(Valkey<br/>BullMQ jobs)]
+  Q --> J[Job workers<br/>thumbnails · EXIF · ML]
+  J -->|/predict| M[ML service<br/>FastAPI · ONNX · CUDA]
+  M --> C[(Model cache<br/>SigLIP 2 · buffalo_l · PP-OCRv5)]
+  S -->|SQL + vector search| P[(Postgres 14<br/>VectorChord)]
+  J --> P
+  S --> F[(Media storage<br/>/data)]
+  J --> F
+```
 
-<a href="https://hosted.weblate.org/engage/pixora/">
-<img src="https://hosted.weblate.org/widget/pixora/pixora/multi-auto.svg" alt="Translation status" />
-</a>
+The server image holds the API, the background job workers and the built web app. An animated, explorable version of this diagram is in [`project/architecture/`](project/architecture/): open `pixora-architecture.html`, or play `pixora-architecture.webm`.
 
-## Repository activity
+| Part | Technology |
+|---|---|
+| Server | NestJS, Kysely, BullMQ |
+| Web app | SvelteKit, Svelte 5, Tailwind CSS, MapLibre |
+| Mobile app | Flutter |
+| Machine learning | Python, FastAPI, ONNX Runtime with CUDA |
+| Database | Postgres 14 with VectorChord (vector index) |
+| Job queue | Valkey 9 |
 
-![Activities](https://repobeats.axiom.co/api/embed/9e86d9dc3ddd137161f2f6d2e758d7863b1789cb.svg "Repobeats analytics image")
+## AI models
 
-## Contributors
+| Task | Model |
+|---|---|
+| Smart search, similar photos, duplicates | SigLIP 2 SO400M/16 @384 (`ViT-SO400M-16-SigLIP2-384__webli`) |
+| Face detection and recognition | InsightFace `buffalo_l` |
+| Text in images | PaddleOCR `PP-OCRv5_server` |
 
-<a href="https://github.com/pixora-app/pixora/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=pixora-app/pixora" width="100%"/>
-</a>
+Default thresholds: search distance cut-off **0.95** (0.94 is stricter, 0 turns it off) and duplicate distance **0.015**. Both can be changed in **Administration → Settings → Machine Learning**.
+
+> [!IMPORTANT]
+> The InsightFace `buffalo_l` models are licensed for non-commercial use only. Check this before any commercial use.
+
+## Quick start
+
+**You need:** Docker with Docker Compose, an NVIDIA GPU with the NVIDIA Container Toolkit (on Windows, Docker Desktop with WSL2), and about 16 GB of RAM.
+
+1. Build the images. This builds `pixora-server:v3.4.2` and `pixora-machine-learning:v3.4.2-cuda` from this repository:
+
+   ```powershell
+   powershell -File deploy\build\build.ps1
+   ```
+
+2. Create the settings file, then change `DB_PASSWORD` in it:
+
+   ```powershell
+   cd deploy
+   copy example.env .env
+   ```
+
+3. Start the 4 services:
+
+   ```powershell
+   docker compose up -d
+   docker compose ps     # all 4 should become "healthy"
+   ```
+
+4. Open http://localhost:2283 and create the admin account.
+
+5. Optional: apply the PIXORA AI settings (SigLIP 2, `PP-OCRv5_server`, duplicate threshold, search cut-off). Create an API key in **Account Settings → API Keys**, then run the following. See [`tools/README.md`](tools/README.md) for the other scripts.
+
+   ```powershell
+   $env:PIXORA_API_KEY = "<your API key>"
+   python tools\configure.py
+   ```
+
+The ML service loads each model into the model cache the first time it is needed. Once the cache is filled, PIXORA works without internet. See "Models" in [`deploy/README.md`](deploy/README.md) for where models come from. [`deploy/README.md`](deploy/README.md) covers the base images, backups, rebuilds and moving PIXORA to an offline server with `docker save`.
+
+## Offline use
+
+PIXORA is built to run in production without internet: images are built locally, models are cached, and the online version check is off. One exception remains: the map loads its tiles from OpenFreeMap. For a fully offline map, host vector tiles locally and set the map style URLs in **Administration → Settings → Map**.
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| `server/` | NestJS API and background job workers |
+| `web/` | SvelteKit web app |
+| `mobile/` | Flutter mobile app |
+| `machine-learning/` | ML service: smart search, faces and OCR |
+| `open-api/`, `packages/` | OpenAPI spec, the generated TypeScript SDK and shared packages |
+| `deploy/` | Docker Compose stack, GPU settings and the image build script |
+| `tools/` | Python scripts to configure, load test data, verify features and publish |
+| `branding/` | PIXORA logo generator and icons |
+| `project/` | Product idea, plans, build log and the architecture animation |
+| `docs/`, `e2e/`, `i18n/` | Documentation site, end-to-end tests and translations |
+
+## Roadmap
+
+- Satellite imagery: GeoTIFF tiling, footprints on the map and remote-sensing search and counting.
+- Offline map tiles.
+- A RAG bridge so other systems can query the photo library.
+- An AI-written description for each photo from a local vision-language model.
+
+## License
+
+PIXORA is licensed under the [GNU AGPL v3](LICENSE), the same licence as the platform it is built on. Third-party components keep their own licences; see `vendor/*/LICENSE` and `machine-learning/vendor/`.

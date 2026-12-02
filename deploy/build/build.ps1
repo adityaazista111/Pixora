@@ -4,7 +4,9 @@
 param([string]$Version = "v3.4.2")
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$src = Resolve-Path (Join-Path $here "..\..\pixora")
+# Source sits in ..\..\pixora locally, and at the repository root (..\..) in the published repo
+$local = Join-Path $here "..\..\pixora"
+$src = if (Test-Path (Join-Path $local "server\Dockerfile")) { Resolve-Path $local } else { Resolve-Path (Join-Path $here "..\..") }
 
 # 1. Server: API, web UI, CLI and plugins (server\Dockerfile)
 docker build -f "$src\server\Dockerfile" --build-arg BUILD_ID=pixora -t "pixora-server:$Version" $src
