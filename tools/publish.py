@@ -21,7 +21,9 @@ def collect():
     """published path -> source file"""
     listed = subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "-z"], cwd=SRC,
                             capture_output=True, check=True).stdout.decode("utf-8")
-    files = {rel: SRC / rel for rel in listed.split("\0") if rel and (SRC / rel).is_file()}
+    # .github/workflows is the base platform's CI: it needs that org's actions and secrets, so it only fails here
+    files = {rel: SRC / rel for rel in listed.split("\0")
+             if rel and not rel.startswith(".github/workflows/") and (SRC / rel).is_file()}
     for name in ("README.md", "docker-compose.yml", "example.env", "hwaccel.ml.yml", "hwaccel.transcoding.yml"):
         files[f"deploy/{name}"] = ROOT / "pixora-app" / name
     files["deploy/build/build.ps1"] = ROOT / "pixora-app/build/build.ps1"
