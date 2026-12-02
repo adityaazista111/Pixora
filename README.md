@@ -9,7 +9,6 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v3.4.2-4251B0?style=flat-square" alt="version v3.4.2">
-  <img src="https://img.shields.io/badge/license-AGPL--3.0-3F51B5?style=flat-square" alt="AGPL-3.0">
   <img src="https://img.shields.io/badge/runs-offline-18C249?style=flat-square" alt="runs offline">
   <img src="https://img.shields.io/badge/GPU-NVIDIA%20CUDA-76B900?style=flat-square" alt="NVIDIA CUDA">
 </p>
@@ -18,7 +17,7 @@ PIXORA is a self-hosted photo and video platform with AI search. Type what you a
 
 Everything runs on your own server, including the AI models. No photo or search query leaves the machine. The only exception is the map tiles; see [Offline use](#offline-use).
 
-PIXORA is built on an open-source self-hosted photo platform (v3.4.2, AGPL-3.0), with its own branding, stronger AI models, search improvements and deployment tooling.
+PIXORA is built on an open-source self-hosted photo platform (v3.4.2), with its own branding, stronger AI models, search improvements and deployment tooling.
 
 ## Features
 
@@ -135,7 +134,3 @@ PIXORA is built to run in production without internet: images are built locally,
 - Offline map tiles.
 - A RAG bridge so other systems can query the photo library.
 - An AI-written description for each photo from a local vision-language model.
-
-## License
-
-PIXORA is licensed under the [GNU AGPL v3](LICENSE), the same licence as the platform it is built on. Third-party components keep their own licences; see `vendor/*/LICENSE` and `machine-learning/vendor/`.

@@ -15,6 +15,23 @@ from pathlib import Path
 ROOT = Path(r"D:\Aditya_Abhiram\PIXORA")
 SRC = ROOT / "pixora"
 REPOS = [ROOT.parent / "PIXORA_publish" / name for name in ("Pixora", "VYRA")]
+# Pixora (company account) is published without the licence for now: no LICENSE file, no licence lines in the README
+NO_LICENSE = {"Pixora"}
+
+
+def strip_license(readme: str) -> str:
+    edits = [
+        ('  <img src="https://img.shields.io/badge/license-AGPL--3.0-3F51B5?style=flat-square" alt="AGPL-3.0">\n', ""),
+        ("(v3.4.2, AGPL-3.0)", "(v3.4.2)"),
+    ]
+    for old, new in edits:
+        if old not in readme:
+            sys.exit(f"README changed, update strip_license: {old.strip()!r} not found")
+        readme = readme.replace(old, new)
+    head, sep, _ = readme.partition("\n## License\n")
+    if not sep:
+        sys.exit("README changed, update strip_license: '## License' section not found")
+    return head.rstrip("\n") + "\n"
 
 
 def collect():
@@ -57,7 +74,12 @@ def main():
     message, push = sys.argv[1], "--no-push" not in sys.argv
     files = collect()
     for repo in REPOS:
-        sync(repo, files)
+        if repo.name in NO_LICENSE:
+            sync(repo, {rel: src for rel, src in files.items() if rel != "LICENSE"})
+            readme = repo / "README.md"
+            readme.write_text(strip_license(readme.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        else:
+            sync(repo, files)
         subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
         if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode == 0:
             print(f"{repo.name}: nothing to commit")
